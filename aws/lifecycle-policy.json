@@ -1,0 +1,69 @@
+{
+    "Rules": [
+        {
+            "ID": "BackupTransitionToIA",
+            "Status": "Enabled",
+            "Filter": {
+                "Prefix": "backups/"
+            },
+            "Transitions": [
+                {
+                    "Days": 30,
+                    "StorageClass": "STANDARD_IA"
+                }
+            ]
+        },
+        {
+            "ID": "BackupTransitionToGlacier",
+            "Status": "Enabled",
+            "Filter": {
+                "Prefix": "backups/"
+            },
+            "Transitions": [
+                {
+                    "Days": 90,
+                    "StorageClass": "GLACIER"
+                }
+            ]
+        },
+        {
+            "ID": "BackupExpiration",
+            "Status": "Enabled",
+            "Filter": {
+                "Prefix": "backups/"
+            },
+            "Expiration": {
+                "Days": 365
+            },
+            "NoncurrentVersionTransitions": [
+                {
+                    "NoncurrentDays": 30,
+                    "StorageClass": "GLACIER"
+                }
+            ],
+            "NoncurrentVersionExpiration": {
+                "NoncurrentDays": 90
+            }
+        },
+        {
+            "ID": "CleanupIncompleteUploads",
+            "Status": "Enabled",
+            "Filter": {
+                "Prefix": ""
+            },
+            "AbortIncompleteMultipartUpload": {
+                "DaysAfterInitiation": 7
+            }
+        },
+        {
+            "ID": "IncrementalBackupsFasterExpiration",
+            "Status": "Enabled",
+            "Filter": {
+                "Prefix": "backups/incremental/"
+            },
+            "Expiration": {
+                "Days": 90
+            }
+        }
+    ]
+}
